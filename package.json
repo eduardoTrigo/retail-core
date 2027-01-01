@@ -8,7 +8,12 @@
   "scripts": {
     "lint": "eslint .",
     "format": "prettier --write . --ignore-unknown",
-    "format:check": "prettier --check . --ignore-unknown"
+    "format:check": "prettier --check . --ignore-unknown",
+    "dev:backend": "pnpm --filter @retail-core/backend dev",
+    "build:backend": "pnpm --filter @retail-core/backend build",
+    "start:backend": "pnpm --filter @retail-core/backend start",
+    "typecheck:backend": "pnpm --filter @retail-core/backend typecheck",
+    "test:backend": "pnpm --filter @retail-core/backend test"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
