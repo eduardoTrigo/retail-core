@@ -32,7 +32,7 @@ La primera versión se orienta a un comercio y una caja física, con capacidad d
 | --- | --- |
 | Lenguaje | TypeScript en modo estricto |
 | Frontend | React, Vite, Tailwind CSS, shadcn/ui, React Router, TanStack Query, React Hook Form, Zod, Recharts, PWA |
-| Backend | Node.js LTS, Express 5, API REST, Zod, OpenAPI/Swagger, Pino, Argon2id |
+| Backend | Node.js 26 LTS, Express 5, API REST, Zod, OpenAPI/Swagger, Pino, Argon2id |
 | Datos | PostgreSQL, Prisma ORM, migraciones y transacciones ACID |
 | Desarrollo | Monorepo con pnpm Workspaces, ESLint, Prettier |
 | Pruebas | Vitest, Supertest, Playwright |
@@ -46,7 +46,35 @@ Monolito modular en un monorepo, con una aplicación frontend, una API backend R
 
 ## Estado del proyecto
 
-Fase de planificación de `v0.1.0` (Project Foundation). Issue #1 documenta el alcance, las reglas y la arquitectura inicial. La implementación, la instalación de dependencias y la configuración de entornos corresponden a issues posteriores.
+Fase `v0.1.0` (Project Foundation). El Issue #1 estableció el alcance, las reglas y la arquitectura inicial. El Issue #3 incorpora la configuración raíz del monorepo y las herramientas compartidas de desarrollo. La inicialización de las aplicaciones y la base de datos se realizará en issues posteriores.
+
+## Desarrollo local
+
+Requisitos de entorno:
+
+- Node.js 26 LTS, a partir de `26.15.1` y dentro de la línea 26.x. La versión de referencia `26.15.1` está registrada en `.nvmrc`.
+- pnpm `12.31.0`, fijado en `package.json` mediante `packageManager`.
+
+La configuración está orientada a Windows y Linux. Se puede seleccionar Node.js mediante el gestor de versiones disponible en el entorno o utilizar el instalador correspondiente. nvm es opcional.
+
+Desde la raíz del repositorio, comprobar las versiones e instalar las dependencias de desarrollo de forma reproducible:
+
+```sh
+node --version
+pnpm --version
+pnpm install --frozen-lockfile
+```
+
+### Comandos disponibles
+
+| Comando | Función |
+| --- | --- |
+| `pnpm lint` | Ejecuta ESLint sobre los archivos JavaScript, TypeScript y TSX del proyecto, incluida la configuración de ESLint. |
+| `pnpm format` | Formatea los archivos soportados por Prettier, incluidas las configuraciones JSON, YAML y JavaScript actuales. |
+| `pnpm format:check` | Comprueba el formato de esos archivos sin reescribirlos. |
+| `pnpm exec tsc --version` | Consulta la versión local de TypeScript. |
+
+Los comandos de formato se aplicarán también a los archivos compatibles de las futuras aplicaciones. Las exclusiones en `.prettierignore` preservan la documentación inicial, los artefactos generados y `pnpm-lock.yaml`. `.editorconfig` establece las convenciones de edición, incluidos UTF-8 y saltos de línea LF. `.gitattributes` fija LF también en los checkouts de Git para mantener el formato entre Windows y Linux.
 
 ## Documentación
 

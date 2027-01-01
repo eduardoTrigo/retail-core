@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+
+# Preserve the formatting of the initial product documentation.
+/README.md
+/AGENTS.md
+/PLAN.md
+/docs/**/*.md

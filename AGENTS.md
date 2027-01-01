@@ -7,11 +7,12 @@
 - Mantener cambios pequeños, enfocados y revisables. Respetar el código y las decisiones existentes. Incorporar dependencias y herramientas cuando aporten valor al alcance actual.
 - Evitar capas, abstracciones, patrones, configuraciones y funcionalidades anticipadas que carezcan de una necesidad concreta. Favorecer un monolito modular y reutilizar soluciones existentes cuando sean adecuadas.
 - Registrar las decisiones comerciales o técnicas pendientes en la documentación correspondiente. Antes de implementar una regla sin definir, resolverla con el propietario.
-- Durante el Issue #1, limitar los cambios a `README.md`, `AGENTS.md`, `PLAN.md`, `docs/REQUIREMENTS.md`, `docs/BUSINESS_RULES.md` y `docs/ARCHITECTURE.md`. La estructura de aplicación se creará progresivamente en otros issues.
 
 ## Arquitectura
 
 - Mantener un frontend React, una API REST Express y una base de datos PostgreSQL en un monorepo. Organizar el backend por módulos de negocio y utilizar TypeScript en modo estricto.
+- Utilizar pnpm como único gestor de dependencias. Respetar la versión fijada en `packageManager`, la línea Node.js indicada en `engines` y la versión de referencia en `.nvmrc`. Mantener `pnpm-lock.yaml` versionado y verificar las instalaciones con `pnpm install --frozen-lockfile`.
+- Reutilizar `tsconfig.base.json` y la configuración raíz de ESLint y Prettier. Definir las opciones específicas de compilación, JSX y resolución de módulos en cada aplicación cuando se inicialice.
 - Concentrar las reglas de negocio y la autorización en el backend. Validar las entradas en las fronteras de la API y mantener contratos explícitos y documentados.
 - Compartir transacciones entre módulos cuando una operación de negocio necesite consistencia integral. Utilizar las capacidades de la base relacional para preservar invariantes y relaciones.
 - Consultar [ARCHITECTURE.md](docs/ARCHITECTURE.md) antes de modificar las fronteras de los módulos o introducir componentes de infraestructura.
@@ -38,6 +39,7 @@
 - Incorporar pruebas unitarias de reglas de negocio, pruebas de integración de API y base de datos, y pruebas E2E de flujos críticos conforme avance la implementación.
 - Cubrir permisos, precisión decimal, concurrencia, atomicidad, reintentos, anulaciones y conciliación de saldos en las funcionalidades que los involucren.
 - Ejecutar las verificaciones disponibles y relevantes al issue (formato, lint, tipos, pruebas, compilación y `git diff --check` según corresponda). Informar los resultados y cualquier verificación pendiente.
+- Las verificaciones disponibles en la base del monorepo son `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm format:check`, `pnpm exec tsc --version` y `git diff --check`. `pnpm format` permite aplicar el formato de los archivos soportados dentro del alcance del issue.
 - Mantener documentación técnica concisa y práctica en español. Usar inglés para nombres de archivos, identificadores de código, ramas, issues y commits.
 - Actualizar los requisitos, las reglas, la arquitectura y el plan cuando cambien decisiones aprobadas. Documentar comandos, contratos o configuraciones cuando existan.
 
