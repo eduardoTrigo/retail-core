@@ -2,13 +2,16 @@
 
 ## Estado actual
 
-RetailCore está en la fase `v0.1.0` (Project Foundation). El Issue #1, `Define product foundation and technical architecture`, establece la documentación inicial del producto. Los hitos siguientes son objetivos propuestos, sujetos a revisión del propietario. La base técnica se construirá en issues posteriores a esta definición.
+RetailCore está en la fase `v0.1.0` (Project Foundation). Los hitos siguientes son objetivos propuestos, sujetos a revisión del propietario.
+
+- Issue #1, `Define product foundation and technical architecture`: completado e integrado mediante el PR #2 (`e5c04a9`).
+- Issue #3, `Initialize monorepo and development tooling`: configuración raíz del monorepo implementada, pendiente de revisión del propietario.
 
 ## Roadmap del MVP
 
 | Versión e hito | Alcance incremental | Criterios de aceptación del hito |
 | --- | --- | --- |
-| `v0.1.0` - Project Foundation | Definición del producto, reglas, arquitectura, plan y base del monorepo en issues sucesivos. | Los seis documentos iniciales están completos y validados. Tras aprobarlos, existe una base mínima reproducible con frontend, backend y PostgreSQL, configuración de desarrollo y verificaciones de código pertinentes. |
+| `v0.1.0` - Project Foundation | Definición del producto, reglas, arquitectura, plan, base del monorepo, aplicaciones, persistencia y CI en issues sucesivos. | Los seis documentos iniciales están completos y validados. Existe una base mínima reproducible con frontend, backend y PostgreSQL con Prisma, un entorno de desarrollo con Docker Compose y verificaciones de código mediante GitHub Actions. |
 | `v0.2.0` - Authentication and Authorization | Configuración del comercio, usuarios, sesiones y roles. | Un administrador y varios vendedores pueden autenticarse con credenciales individuales. Las operaciones y datos protegidos se controlan en el backend, con pruebas de permisos y manejo de sesión. |
 | `v0.3.0` - Products and Inventory | Catálogo, categorías, precios, costos, stock por unidad y peso, movimientos y alertas. | Se pueden administrar y buscar productos, mantener el historial de precios y costos, consultar existencias y registrar ajustes, pérdidas y mermas conforme a la política de inventario aprobada. |
 | `v0.4.0` - Purchases and Suppliers | Proveedores, compras e integración de stock y costos. | Las compras registradas actualizan stock y costos en una transacción, conservan el historial y aplican la estrategia de valoración aprobada. Se prueban fallos parciales y reintentos. |
@@ -23,11 +26,11 @@ La experiencia de usuario, seguridad, pruebas y documentación se trabajan desde
 
 ## Secuencia propuesta de issues
 
-Los títulos se expresan en inglés. La numeración posterior al Issue #1 y el tamaño de cada issue se asignarán al crearlos manualmente, según sus dependencias y criterios de aceptación.
+Los títulos se expresan en inglés. La numeración de los issues pendientes y su tamaño se decidirán al crearlos manualmente, según sus dependencias y criterios de aceptación.
 
 | Hito | Issues propuestos en orden de ejecución |
 | --- | --- |
-| `v0.1.0` | `Define product foundation and technical architecture` (Issue #1) → `Initialize monorepo and development tooling` → `Initialize frontend and backend applications` → `Configure PostgreSQL and Prisma development environment` |
+| `v0.1.0` | `Define product foundation and technical architecture` (Issue #1) → `Initialize monorepo and development tooling` (Issue #3) → `Initialize backend application` → `Initialize frontend application` → `Configure PostgreSQL and Prisma development environment` → `Configure Docker Compose development environment` → `Configure GitHub Actions CI` |
 | `v0.2.0` | `Implement business configuration and user model` → `Implement authentication and session management` → `Implement role-based authorization` |
 | `v0.3.0` | `Implement categories and product catalog` → `Implement price and cost history` → `Implement inventory movements and stock alerts` |
 | `v0.4.0` | `Implement supplier management` → `Implement purchase registration and inventory valuation` |

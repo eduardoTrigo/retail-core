@@ -34,8 +34,8 @@ bower_components
 # node-waf configuration
 .lock-wscript
 
-# Compiled binary addons (https://nodejs.org/api/addons.html)
-build/Release
+# Build output (including compiled binary addons)
+build/
 
 # Dependency directories
 node_modules/
@@ -130,6 +130,10 @@ dist
 
 # pnpm
 .pnpm-store
+
+# Temporary files
+tmp/
+*.tmp
 
 # yarn v3
 .pnp.*
