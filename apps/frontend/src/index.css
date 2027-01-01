@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-success: var(--success);
+  --color-success-muted: var(--success-muted);
+  --color-sidebar: var(--sidebar);
+}
+
+:root {
+  --background: #f4f6f9;
+  --foreground: #182438;
+  --card: #ffffff;
+  --primary: #1d4ed8;
+  --primary-foreground: #ffffff;
+  --muted: #e9eef5;
+  --muted-foreground: #526277;
+  --border: #d6dde7;
+  --ring: #2563eb;
+  --destructive: #b91c1c;
+  --destructive-muted: #fee9e9;
+  --success: #166534;
+  --success-muted: #e4f5e9;
+  --sidebar: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #101822;
+  --foreground: #e7edf5;
+  --card: #172334;
+  --primary: #93b4ff;
+  --primary-foreground: #13213a;
+  --muted: #243247;
+  --muted-foreground: #a7b6c9;
+  --border: #35465c;
+  --ring: #93b4ff;
+  --destructive: #fca5a5;
+  --destructive-muted: #48282e;
+  --success: #86efac;
+  --success-muted: #18372a;
+  --sidebar: #131f30;
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply min-h-svh bg-background font-sans text-foreground antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
