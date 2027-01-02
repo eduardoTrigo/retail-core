@@ -45,12 +45,18 @@ Esta estructura describe la organización prevista. Las carpetas de aplicación,
 | Datos y formularios | TanStack Query para consultar y sincronizar datos del servidor. React Hook Form y Zod para formularios y validación. Recharts para visualizaciones de reportes. |
 | PWA | Instalación y experiencia adaptada a dispositivos compatibles. La conservación de recursos y el comportamiento durante interrupciones se diseñarán según los requisitos de conectividad. |
 | Backend | Node.js LTS y Express 5 para una API REST modular. Zod para validación de entradas y contratos, OpenAPI/Swagger para documentar la API, Pino para logs estructurados y Argon2id para contraseñas. |
-| Persistencia | PostgreSQL por sus transacciones ACID, tipos decimales exactos, restricciones y consultas relacionales. Prisma ORM para el acceso tipado y migraciones versionadas. |
+| Persistencia | PostgreSQL 18 por sus transacciones ACID, tipos decimales exactos, restricciones y consultas relacionales. Prisma ORM 7 con adaptador PostgreSQL para acceso tipado y migraciones versionadas. |
 | Desarrollo | pnpm Workspaces para gestionar el monorepo. ESLint y Prettier para convenciones y formato. |
 | Pruebas | Vitest para lógica de negocio, Supertest para API y Playwright para flujos E2E. |
 | DevSecOps | Docker y Docker Compose para reproducibilidad, GitHub Actions para CI, GitHub Projects para seguimiento, Dependabot y Trivy para revisión de dependencias e imágenes, y GitHub Container Registry para distribuir imágenes cuando se necesite. |
 
 La incorporación de herramientas y la elección de versiones compatibles serán progresivas. Se considerará Caddy o Nginx como proxy inverso cuando el despliegue lo justifique.
+
+### Persistencia local implementada
+
+El backend utiliza Prisma 7 (`prisma7.config.ts`) con cliente ESM generado y un pool PostgreSQL de hasta cinco conexiones por proceso. Un servicio PostgreSQL 18 de Docker Compose escucha únicamente en loopback y almacena los datos en un volumen nombrado. Se crean las bases `retailcore_dev` y `retailcore_test` con roles propietarios no superusuarios y acceso separado. Las migraciones de desarrollo pueden crear una base sombra mediante el rol local de desarrollo. La generación del cliente y las pruebas unitarias son independientes de PostgreSQL.
+
+La API conserva `/api/v1/health` como liveness y expone `/api/v1/ready` para comprobar mediante una consulta `SELECT 1` la conexión presente. Los tiempos de adquisición y consulta están acotados y el servidor libera las conexiones al detenerse. La disponibilidad de la base es independiente de su estado de migraciones. El esquema aún carece de modelos comerciales.
 
 ## Módulos de negocio
 

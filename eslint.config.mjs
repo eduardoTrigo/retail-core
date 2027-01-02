@@ -9,6 +9,7 @@ export default defineConfig([
     "**/dist/**",
     "**/build/**",
     "**/coverage/**",
+    "apps/backend/src/generated/prisma/**",
   ]),
   {
     files: ["**/*.{js,mjs,cjs}"],

@@ -1,7 +1,7 @@
 import express from "express";
 import pino from "pino";
 import request from "supertest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createApp } from "../src/app.js";
 import { createLogger } from "../src/config/logger.js";
 import { createErrorHandler } from "../src/middleware/errors.js";
@@ -82,6 +82,66 @@ describe("REST API", () => {
     expect(logs.join("")).not.toMatch(
       /query-secret|header-secret|cookie-secret|body-secret/,
     );
+  });
+});
+
+describe("database readiness", () => {
+  it("returns HTTP 200 when the database query succeeds", async () => {
+    const check = vi.fn(async () => {});
+    const app = createApp(createLogger("silent"), check);
+    const response = await request(app)
+      .get("/api/v1/ready")
+      .expect(200)
+      .expect("Content-Type", /json/)
+      .expect("Cache-Control", "no-store");
+    expect(response.body).toEqual({ status: "ready", database: "connected" });
+    expect(check).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns a sanitized HTTP 503 when the database query fails", async () => {
+    const logs: string[] = [];
+    const logger = pino(
+      { level: "info" },
+      { write: (message) => logs.push(message) },
+    );
+    const check = vi.fn(async () => {
+      throw new Error("postgresql://user:internal-secret@localhost/database");
+    });
+    const app = createApp(logger, check);
+    const response = await request(app)
+      .get("/api/v1/ready")
+      .expect(503)
+      .expect("Content-Type", /json/)
+      .expect("Cache-Control", "no-store");
+    expect(response.body).toEqual({
+      status: "not_ready",
+      database: "unavailable",
+    });
+    expect(response.text).not.toMatch(/internal-secret|postgresql:\/\/|stack/);
+    expect(logs.join("")).not.toContain("internal-secret");
+    expect(logs.join("")).toContain("Database readiness check failed");
+    expect(check).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps liveness independent of a failing database", async () => {
+    const check = vi.fn(async () => {
+      throw new Error("database unavailable");
+    });
+    const app = createApp(createLogger("silent"), check);
+    const response = await request(app).get("/api/v1/health").expect(200);
+    expect(response.body).toEqual({
+      status: "ok",
+      service: "retail-core-backend",
+    });
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("does not report readiness when no database check is configured", async () => {
+    const response = await request(app).get("/api/v1/ready").expect(503);
+    expect(response.body).toEqual({
+      status: "not_ready",
+      database: "unavailable",
+    });
   });
 });
 
