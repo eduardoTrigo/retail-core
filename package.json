@@ -18,7 +18,18 @@
     "build:frontend": "pnpm --filter @retail-core/frontend build",
     "preview:frontend": "pnpm --filter @retail-core/frontend preview",
     "typecheck:frontend": "pnpm --filter @retail-core/frontend typecheck",
-    "test:frontend": "pnpm --filter @retail-core/frontend test"
+    "test:frontend": "pnpm --filter @retail-core/frontend test",
+    "db:up": "docker compose --project-name retailcore --file compose.yaml --env-file .env up -d --wait --wait-timeout 90 postgres",
+    "db:down": "docker compose --project-name retailcore --file compose.yaml --env-file .env stop postgres",
+    "db:logs": "docker compose --project-name retailcore --file compose.yaml --env-file .env logs postgres",
+    "db:status": "docker compose --project-name retailcore --file compose.yaml --env-file .env ps -a postgres",
+    "db:generate": "pnpm --filter @retail-core/backend db:generate",
+    "db:validate": "pnpm --filter @retail-core/backend db:validate",
+    "db:migrate:dev": "pnpm --filter @retail-core/backend db:migrate:dev",
+    "db:migrate:status": "pnpm --filter @retail-core/backend db:migrate:status",
+    "db:migrate:deploy": "pnpm --filter @retail-core/backend db:migrate:deploy",
+    "db:studio": "pnpm --filter @retail-core/backend db:studio",
+    "test:backend:integration": "pnpm --filter @retail-core/backend test:integration"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

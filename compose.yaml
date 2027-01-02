@@ -1,0 +1,37 @@
+name: retailcore
+
+services:
+  postgres:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_USER: retailcore_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      RETAILCORE_DEV_PASSWORD: ${RETAILCORE_DEV_PASSWORD:?Set RETAILCORE_DEV_PASSWORD in the root .env}
+      RETAILCORE_TEST_PASSWORD: ${RETAILCORE_TEST_PASSWORD:?Set RETAILCORE_TEST_PASSWORD in the root .env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'PGPASSWORD="$$POSTGRES_PASSWORD" pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d postgres',
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${RETAILCORE_DB_SUBNET:-10.254.9.0/28}

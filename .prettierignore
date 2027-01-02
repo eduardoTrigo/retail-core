@@ -3,6 +3,7 @@ dist/
 build/
 coverage/
 pnpm-lock.yaml
+/apps/backend/src/generated/prisma/
 
 # Preserve the formatting of the initial product documentation.
 /README.md

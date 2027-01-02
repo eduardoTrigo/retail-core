@@ -1,17 +1,31 @@
-import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { createApp } from "./app.js";
-import { parseEnv } from "./config/env.js";
+import { EnvironmentError, loadBackendEnv, parseEnv } from "./config/env.js";
 import { createLogger } from "./config/logger.js";
+import { checkDatabase, createPrismaClient } from "./lib/prisma.js";
+import type { PrismaClient } from "./generated/prisma/client.js";
+import type { Logger } from "pino";
+
+let prisma: PrismaClient | undefined;
+let logger = createLogger("info");
+
+async function disconnectDatabase(client: PrismaClient, log: Logger) {
+  try {
+    await client.$disconnect();
+    log.info("Database client disconnected");
+  } catch {
+    log.error("Database client disconnect failed");
+    process.exitCode = 1;
+  }
+}
 
 try {
-  if (existsSync(".env")) {
-    process.loadEnvFile(".env");
-  }
-
+  loadBackendEnv();
   const env = parseEnv();
-  const logger = createLogger(env.LOG_LEVEL);
-  const server = createServer(createApp(logger));
+  logger = createLogger(env.LOG_LEVEL);
+  const client = createPrismaClient(env.DATABASE_URL);
+  prisma = client;
+  const server = createServer(createApp(logger, () => checkDatabase(client)));
   let shuttingDown = false;
 
   server.on("error", (error: NodeJS.ErrnoException) => {
@@ -20,6 +34,7 @@ try {
       "HTTP server error",
     );
     process.exitCode = 1;
+    shutdown("HTTP server error");
   });
 
   server.once("listening", () => {
@@ -29,7 +44,7 @@ try {
     );
   });
 
-  function shutdown(signal: NodeJS.Signals) {
+  function shutdown(signal: NodeJS.Signals | "HTTP server error") {
     if (shuttingDown) return;
     shuttingDown = true;
     logger.info({ signal }, "HTTP server shutting down");
@@ -42,12 +57,13 @@ try {
 
     server.close((error) => {
       clearTimeout(timeout);
-      if (error) {
+      if (error && signal !== "HTTP server error") {
         logger.error({ errorType: error.name }, "HTTP server shutdown failed");
         process.exitCode = 1;
-        return;
       }
-      logger.info("HTTP server stopped");
+      void disconnectDatabase(client, logger).then(() =>
+        logger.info("HTTP server stopped"),
+      );
     });
   }
 
@@ -55,9 +71,15 @@ try {
   process.on("SIGTERM", () => shutdown("SIGTERM"));
   server.listen(env.PORT, env.HOST);
 } catch (error) {
-  createLogger("info").fatal(
-    { reason: error instanceof Error ? error.message : "Unknown error" },
+  logger.fatal(
+    {
+      reason:
+        error instanceof EnvironmentError
+          ? error.message
+          : "Unable to initialize backend",
+    },
     "HTTP server startup failed",
   );
   process.exitCode = 1;
+  if (prisma) await disconnectDatabase(prisma, logger);
 }
