@@ -41,6 +41,7 @@
 - Ejecutar las verificaciones disponibles y relevantes al issue (formato, lint, tipos, pruebas, compilación y `git diff --check` según corresponda). Informar los resultados y cualquier verificación pendiente.
 - Las verificaciones disponibles en la base del monorepo son `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm format:check`, `pnpm exec tsc --version` y `git diff --check`. `pnpm format` permite aplicar el formato de los archivos soportados dentro del alcance del issue.
 - Para cambios del backend, ejecutar además `pnpm typecheck:backend`, `pnpm test:backend` y `pnpm build:backend`. Mantener la aplicación Express independiente del inicio del servidor para que las pruebas de API puedan utilizar la fábrica sin escuchar en un puerto fijo.
+- Para cambios del frontend, ejecutar `pnpm typecheck:frontend`, `pnpm test:frontend` y `pnpm build:frontend`. Validar las respuestas de la API con Zod, conservar los componentes accesibles y utilizar clientes TanStack Query aislados en las pruebas. Mantener las variables `VITE_` libres de secretos.
 - Mantener documentación técnica concisa y práctica en español. Usar inglés para nombres de archivos, identificadores de código, ramas, issues y commits.
 - Actualizar los requisitos, las reglas, la arquitectura y el plan cuando cambien decisiones aprobadas. Documentar comandos, contratos o configuraciones cuando existan.
 

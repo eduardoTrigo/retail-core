@@ -6,8 +6,9 @@ RetailCore está en la fase `v0.1.0` (Project Foundation). Los hitos siguientes 
 
 - Issue #1, `Define product foundation and technical architecture`: completado e integrado mediante el PR #2 (`e5c04a9`).
 - Issue #3, `Initialize monorepo and development tooling`: completado e integrado mediante el PR #4 (`c635fb6`).
-- Issue #5, `Initialize Express backend`: backend HTTP mínimo implementado, pendiente de revisión del propietario.
-- Próximo issue propuesto: `Initialize React frontend`. Después se prevén PostgreSQL y Prisma, Docker Compose y GitHub Actions CI para completar la base del proyecto.
+- Issue #5, `Initialize Express backend`: completado e integrado mediante el PR #6 (`b1a3803`).
+- Issue #7, `Initialize React frontend`: interfaz responsive integrada con el endpoint health, pendiente de revisión del propietario.
+- Próximo issue propuesto: `Configure PostgreSQL and Prisma development environment`. Después se prevén Docker Compose y GitHub Actions CI para completar la base del proyecto.
 
 ## Roadmap del MVP
 
@@ -32,7 +33,7 @@ Los títulos se expresan en inglés. La numeración de los issues pendientes y s
 
 | Hito | Issues propuestos en orden de ejecución |
 | --- | --- |
-| `v0.1.0` | `Define product foundation and technical architecture` (Issue #1) → `Initialize monorepo and development tooling` (Issue #3) → `Initialize Express backend` (Issue #5) → `Initialize React frontend` → `Configure PostgreSQL and Prisma development environment` → `Configure Docker Compose development environment` → `Configure GitHub Actions CI` |
+| `v0.1.0` | `Define product foundation and technical architecture` (Issue #1) → `Initialize monorepo and development tooling` (Issue #3) → `Initialize Express backend` (Issue #5) → `Initialize React frontend` (Issue #7) → `Configure PostgreSQL and Prisma development environment` → `Configure Docker Compose development environment` → `Configure GitHub Actions CI` |
 | `v0.2.0` | `Implement business configuration and user model` → `Implement authentication and session management` → `Implement role-based authorization` |
 | `v0.3.0` | `Implement categories and product catalog` → `Implement price and cost history` → `Implement inventory movements and stock alerts` |
 | `v0.4.0` | `Implement supplier management` → `Implement purchase registration and inventory valuation` |
